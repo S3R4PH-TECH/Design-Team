@@ -1,0 +1,20 @@
+{
+  "name": "dev",
+  "description": "Equipe de Engenharia de Software (TDD, BDD, Arquitetura, Code Review)",
+  "personas": [
+    "core/ORCHESTRATOR.md",
+    "core/PM.md",
+    "core/TECH_LEAD.md",
+    "core/TESTER.md",
+    "core/CODER.md",
+    "core/REVIEWER.md"
+  ],
+  "skills": [
+    "clean-code",
+    "tdd",
+    "testing-practices",
+    "grill-me",
+    "to-spec",
+    "improve-codebase-architecture"
+  ]
+}

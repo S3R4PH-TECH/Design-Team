@@ -1,0 +1,16 @@
+{
+  "restricted_commands": [
+    "rm -rf /",
+    "rm -rf *",
+    "git push --force",
+    "git reset --hard",
+    "chmod 777",
+    "mkfs",
+    "dd if=",
+    "sqlmap",
+    "hydra",
+    "nikto",
+    "nc -e",
+    "netcat -e"
+  ]
+}

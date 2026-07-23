@@ -1,0 +1,69 @@
+name: 🏭 Auto Bootstrap & Install Team MCPs & Skills
+
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: 'Preset de Equipe a Gerar (appsec, soc, cti, pentest, dev, all)'
+        required: true
+        default: 'appsec'
+        type: choice
+        options:
+          - appsec
+          - soc
+          - cti
+          - pentest
+          - dev
+          - all
+      custom_mcp_package:
+        description: 'Pacote MCP Adicional (opcional, ex: @open-osint/mcp-server)'
+        required: false
+        default: ''
+      custom_skill_url:
+        description: 'URL Git de Skill Adicional (opcional)'
+        required: false
+        default: ''
+
+jobs:
+  bootstrap-team:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout do Repositório
+        uses: actions/checkout@v3
+
+      - name: 🐍 Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: 🟢 Configurar Node.js (para MCP Servers NPX)
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: 📦 Instalar Dependências MCP
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r mcp_servers/requirements.txt
+
+      - name: 🚀 Executar Bootstrap do Preset Selecionado
+        run: |
+          python3 scripts/bootstrap.py --target . --preset ${{ github.event.inputs.preset }} --force
+
+      - name: 🌐 Automação de Busca & Registro de Recursos Remotos
+        if: ${{ github.event.inputs.custom_mcp_package != '' || github.event.inputs.custom_skill_url != '' }}
+        run: |
+          python3 scripts/fetch_remote_resources.py \
+            --mcp-name "custom-mcp" \
+            --mcp-package "${{ github.event.inputs.custom_mcp_package }}" \
+            --skill-url "${{ github.event.inputs.custom_skill_url }}"
+
+      - name: 🩺 Executar Diagnóstico Doctor
+        run: |
+          python3 scripts/doctor.py
+
+      - name: 💾 Commit & Push das Configurações da Equipe
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: "🤖 Auto-Bootstrap: Equipe '${{ github.event.inputs.preset }}' configurada com sucesso"
