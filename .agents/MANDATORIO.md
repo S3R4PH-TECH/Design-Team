@@ -1,47 +1,44 @@
-# MANDATORIO — Validador de Integridade do Workspace
+# MANDATORIO — Validador de Integridade do Design-Team
 
-> **IMPORTANTE**: Este documento define as checagens obrigatórias de integridade e pré-requisitos do ambiente antes da execução de tarefas pelos Agentes de IA.
-
----
-
-## 🔍 Validação 1: Pré-voo e Variáveis de Ambiente (`.env`)
-
-Antes de iniciar qualquer ciclo de trabalho ou automação:
-1. Verifique se o arquivo `.env` existe na raiz do workspace. Se não existir, instancie-o a partir do `.env.example`.
-2. Valide as dependências de sistema usando o script de diagnóstico:
-   ```bash
-   python3 scripts/doctor.py
-   ```
+> **IMPORTANTE**: Este agente é responsável por verificar a saúde e a integridade de todas as dependências, configurações e variáveis de ambiente do **Design-Team**. Execute esta verificação ao iniciar a sessão.
 
 ---
 
-## 📂 Validação 2: Caminhos e Estruturas Fundamentais
+## 🔍 Validação 1: Variáveis de Ambiente (`.env`)
 
-Garanta que as seguintes estruturas estejam intactas:
-
-1. **Diretório do Servidor MCP**:
-   * Arquivo principal: `mcp_servers/dev_mcp.py`
-   * Arquivo de configuração: `mcp_servers/config.json`
-2. **Diretório de Projetos**:
-   * Todos os subprojetos desenvolvidos pelos agentes devem residir isoladamente dentro do diretório `workspace/`.
-3. **Catálogo de Habilidades (Skills)**:
-   * As habilidades disponíveis no diretório `.agents/skills/` devem ser estritamente consultadas antes da escrita de especificações ou código.
-4. **Interceptador de Segurança (GateGuard)**:
-   * O script `gateguard/interceptor.py` deve estar presente para auditoria e bloqueio de comandos destrutivos acidentais.
+Verifique se o `.env` do S3R4PH-Core possui:
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `GITHUB_TOKEN`
 
 ---
 
-## 🌐 Validação 3: Expansão de MCPs e Habilidades da Equipe
+## 📂 Validação 2: Agentes & Skills
 
-Quando um agente detectar necessidade de ferramentas ou habilidades ainda não instaladas para a equipe (AppSec, SOC, CTI, Pentest, Dev):
-1. **Consultar Hubs e Registros Oficiais**:
-   * **Skills.sh**: `https://www.skills.sh/`
-   * **MCPServers.org**: `https://mcpservers.org/`
-   * **Smithery.ai**: `https://smithery.ai`
-   * **PulseMCP**: `https://pulsemcp.com`
-   * **Glama.ai MCP Registry**: `https://glama.ai/mcp/servers`
-   * **Official MCP Servers**: `https://github.com/modelcontextprotocol/servers`
-   * **Awesome MCP Servers**: `https://github.com/punkpeye/awesome-mcp-servers`
-2. **Instalação e Registro**:
-   * Registre o novo MCP server em `mcp_servers/config.json`.
-   * Crie a especificação da nova habilidade em `.agents/skills/<nome-da-skill>/SKILL.md`.
+Garanta que os seguintes arquivos estejam presentes em `.agents/`:
+- [x] `ORCHESTRATOR.md` — Lead Agent & Router do Design-Team
+- [x] `CREATIVE_DIRECTOR.md` — Diretor Criativo (Ideia & Conceito)
+- [x] `ART_DIRECTOR.md` — Diretor de Arte (Estilo & Composição)
+- [x] `PRO_PHOTOGRAPHER.md` — Fotógrafo Profissional (Óptica & Câmeras)
+- [x] `CONCEPT_ARTIST.md` — Concept Artist (Cenários & Mood)
+- [x] `ANATOMY_SPECIALIST.md` — Especialista em Anatomia (Mãos & Proporções)
+- [x] `CINEMATIC_LIGHTING_SPECIALIST.md` — Especialista em Iluminação Cinematográfica
+- [x] `COLOR_SPECIALIST.md` — Especialista em Cores & Color Grading
+- [x] `PROMPT_ENGINEER.md` — Engenheiro de Prompts (Síntese IA)
+- [x] `REPORT_AGENT.md` — Compilador & Sintetizador de Design
+
+### Skills Oficiais Baixadas do Catálogo `skills.sh`:
+- [x] `.agents/skills/ai-image-generation/` *(Origem: `skills-collective/skills@ai-image-generation`)*
+- [x] `.agents/skills/flux-best-practices/` *(Origem: `black-forest-labs/skills@flux-best-practices` — Oficial Black Forest Labs)*
+- [x] `.agents/skills/imagegen/` *(Origem: `openai/skills@imagegen` — Oficial OpenAI)*
+- [x] `.agents/skills/midjourney-prompt-engineering/` *(Origem: `justinperea/midjourney-cc-skill@midjourney-prompt-engineering`)*
+- [x] `.agents/skills/prompt-engineering-patterns/` *(Origem: `wshobson/agents@prompt-engineering-patterns`)*
+- [x] `.agents/skills/enhance-prompt/` *(Origem: `google-labs-code/stitch-skills@enhance-prompt` — Oficial Google Labs)*
+
+---
+
+### Obrigatorio 1 - Path de alocação de imagens
+
+Sempre alocar imagens no path: "/home/s3r4ph/Documents/S3R4PH-C0MP4NY/Workspace/Galeria/assets"
+
+---

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "s3r4ph_core": {
+      "command": "python3",
+      "args": [
+        "${CORE_PATH}/mcp_servers/core_mcp.py",
+        "--stdio"
+      ]
+    }
+  }
+}
